@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MinAnjalagar - Email Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">📧 MinAnjalagar</h1>
+                <p class="tagline">AI-Powered Email Generator</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="card editor-card">
+                <div class="card-header">
+                    <h2>Generate Your Email</h2>
+                    <p class="subtitle">Enter the subject, and our AI will create a professional email</p>
+                </div>
+
+                <form id="emailForm" class="form">
+                    <div class="form-group">
+                        <label for="subject" class="form-label">Email Subject</label>
+                        <input 
+                            type="text" 
+                            id="subject" 
+                            name="subject" 
+                            class="form-input" 
+                            placeholder="e.g., Project proposal meeting schedule"
+                            required
+                        >
+                        <span class="input-hint">Be specific about your email purpose</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-icon">✨</span>
+                        Generate Email
+                    </button>
+                </form>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="loading-state hidden">
+                    <div class="spinner"></div>
+                    <p>Generating your email...</p>
+                </div>
+            </div>
+
+            <!-- Output Card -->
+            <div class="card output-card hidden" id="outputCard">
+                <div class="card-header">
+                    <h2>Generated Email</h2>
+                    <button type="button" class="btn-icon-only" id="copyBtn" title="Copy to clipboard">
+                        📋
+                    </button>
+                </div>
+
+                <div class="email-content" id="emailContent"></div>
+
+                <div class="card-actions">
+                    <button type="button" class="btn btn-secondary" id="newEmailBtn">
+                        Create Another Email
+                    </button>
+                </div>
+            </div>
+
+            <!-- Error State -->
+            <div id="errorState" class="error-state hidden">
+                <p id="errorMessage"></p>
+                <button type="button" class="btn btn-secondary" id="clearErrorBtn">
+                    Try Again
+                </button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by Groq & Llama 3.3 • MinAnjalagar v1.0</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
