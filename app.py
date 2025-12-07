@@ -53,4 +53,8 @@ def generate_email():
         return jsonify({'error': str(e)}), 500
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+    # Use PORT env var provided by hosting platforms (Render, Heroku, etc.)
+    port = int(os.environ.get('PORT', 5000))
+    # Allow overriding debug mode via FLASK_DEBUG env var (false by default)
+    debug = os.environ.get('FLASK_DEBUG', 'false').lower() in ('1', 'true', 'yes')
+    app.run(host='0.0.0.0', port=port, debug=debug)
