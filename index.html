@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MinAnjalagar - Email Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme" title="Toggle dark/light mode">
+        <span class="toggle-icon">🌙</span>
+    </button>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">📧 மின் அஞ்சலகர்</h1>
+                <p class="tagline">AI-Powered Email Generator</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="card editor-card">
+                <div class="card-header">
+                    <h2>Generate Your Email</h2>
+                    <p class="subtitle">Enter the subject, and our AI will create a professional email</p>
+                </div>
+
+                <form id="emailForm" class="form">
+                    <!-- Dropdown Controls Grid -->
+                    <div class="controls-grid">
+                        <div class="form-group">
+                            <label for="emailType" class="form-label">Email Type</label>
+                            <select id="emailType" name="emailType" class="form-input">
+                                <option value="leave_request" selected>Leave Request</option>
+                                <option value="job_application">Job Application</option>
+                                <option value="complaint">Complaint</option>
+                                <option value="follow_up">Follow-up</option>
+                                <option value="meeting_request">Meeting Request</option>
+                                <option value="resignation">Resignation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tone" class="form-label">Tone</label>
+                            <select id="tone" name="tone" class="form-input">
+                                <option value="Professional" selected>Professional</option>
+                                <option value="Friendly">Friendly</option>
+                                <option value="Formal">Formal</option>
+                                <option value="Persuasive">Persuasive</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="language" class="form-label">Language</label>
+                            <select id="language" name="language" class="form-input">
+                                <option value="English" selected>English</option>
+                                <option value="Tamil">Tamil</option>
+                                <option value="Hindi">Hindi</option>
+                                <option value="French">French</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Input Container -->
+                    <div id="dynamicFieldsContainer" class="dynamic-fields-container">
+                        <!-- Dynamic context fields injected by JS -->
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-icon">✨</span>
+                        Generate Email
+                    </button>
+                </form>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="loading-state hidden">
+                    <div class="spinner"></div>
+                    <p>Generating your email...</p>
+                </div>
+            </div>
+
+            <!-- Output Card -->
+            <div class="card output-card hidden" id="outputCard">
+                <div class="card-header">
+                    <h2>Generated Email</h2>
+                    <button type="button" class="btn-copy" id="copyBtn" title="Copy to clipboard">
+                        <span class="copy-icon">📋</span> Copy Email
+                    </button>
+                </div>
+
+                <div class="output-content">
+                    <div class="subject-display" id="subjectDisplay">
+                        <span class="subject-tag">Subject:</span>
+                        <span id="emailSubject" class="subject-text"></span>
+                    </div>
+                    <div class="email-content" id="emailContent"></div>
+                </div>
+
+                <div class="card-actions">
+                    <button type="button" class="btn btn-secondary" id="newEmailBtn">
+                        Create Another Email
+                    </button>
+                </div>
+            </div>
+
+            <!-- Error State -->
+            <div id="errorState" class="error-state hidden">
+                <p id="errorMessage"></p>
+                <button type="button" class="btn btn-secondary" id="clearErrorBtn">
+                    Try Again
+                </button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by Groq & Llama 3.3 • MinAnjalagar v2.0 • Made with ❤️ by AP</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
